@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Норма права | Правоведение</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Times New Roman', serif;
+        }
+        :root {
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #2d7dd2;
+            --light: #f0f4f8;
+            --gray: #6b7280;
+            --text: #1e293b;
+        }
+        body {
+            background: #f8fafc;
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+            padding: 25px;
+            border-bottom: 2px solid var(--primary);
+        }
+        header h1 {
+            font-size: 2.3em;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        header .subtitle {
+            font-size: 1.1em;
+            color: var(--gray);
+        }
+        .section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .section-header {
+            background: var(--primary);
+            color: white;
+            padding: 18px 25px;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+        .section-content {
+            padding: 25px;
+        }
+        .definition {
+            background: #f0f8ff;
+            border-left: 4px solid var(--accent);
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+        }
+        .definition cite {
+            display: block;
+            margin-top: 8px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #cbd5e1;
+            padding: 14px;
+            text-align: left;
+        }
+        .comparison-table th {
+            background: var(--secondary);
+            color: white;
+            font-weight: bold;
+        }
+        .comparison-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        .classifier-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+        .classifier-group {
+            background: #f8fafc;
+            border-radius: 6px;
+            padding: 20px;
+        }
+        .classifier-group h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .citation {
+            font-style: italic;
+            color: var(--gray);
+            margin-top: 15px;
+            padding-left: 20px;
+            border-left: 3px solid var(--accent);
+        }
+
+        /* === СТИЛИ ПРАКТИКИ (из квеста) === */
+        .instructions {
+            background: #f1f8ff;
+            border-left: 4px solid var(--secondary);
+            padding: 16px;
+            margin-bottom: 25px;
+            border-radius: 0 6px 6px 0;
+        }
+        .blocks-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+            min-height: 100px;
+        }
+        .block {
+            padding: 12px 18px;
+            background: white;
+            border: 2px solid var(--gray);
+            border-radius: 6px;
+            cursor: grab;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+        .block:hover {
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        .block.correct { background: #f0fff4; border-color: #10b981; }
+        .block.incorrect { background: #fff1f2; border-color: #ef4444; }
+        .drop-zone {
+            min-height: 70px;
+            background: #f8fafc;
+            border: 2px dashed var(--secondary);
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .drop-zone.term-slot {
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            min-height: 90px;
+        }
+        .feedback {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+            display: none;
+        }
+        .feedback.success {
+            background: #f0fff4;
+            border: 1px solid #10b981;
+            color: #065f46;
+            display: block;
+        }
+        .feedback.error {
+            background: #fff1f2;
+            border: 1px solid #ef4444;
+            color: #b91c1c;
+            display: block;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1em;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn:hover:not(:disabled) {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        .btn-clear {
+            background: #94a3b8;
+        }
+        .btn-clear:hover {
+            background: #6b7280;
+        }
+
+        /* Сетка кроссворда */
+        .grid-cell {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .grid-cell.selected {
+            background: #bee3f8 !important;
+        }
+
+        /* Стили для финального теста */
+        .quiz-container {
+            margin: 20px 0;
+        }
+        .quiz-question {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .quiz-question h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .quiz-option {
+            padding: 10px 15px;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quiz-option:hover {
+            background: #f1f5f9;
+        }
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+        .quiz-option.correct {
+            border-color: #10b981;
+            background: #f0fff4;
+        }
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background: #fff1f2;
+        }
+        .quiz-result {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .quiz-result.success {
+            background: #f0fff4;
+            border: 2px solid #10b981;
+            color: #065f46;
+        }
+        .quiz-result.error {
+            background: #fff1f2;
+            border: 2px solid #ef4444;
+            color: #b91c1c;
+        }
+
+        @media (max-width: 768px) {
+            .classifier-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Норма права</h1>
+            <div class="subtitle">Интерактивный разбор структуры, признаков и классификации</div>
+        </header>
+
+        <!-- 1. Понятие нормы права -->
+        <section class="section">
+            <div class="section-header">1. Понятие нормы права</div>
+            <div class="section-content">
+                <div class="definition">
+                    «Норма права — это общеобязательное, формально определённое правило поведения, установленное либо санкционированное государством и направленное на регулирование общественных отношений».
+                    <cite>Малько А.В., Субочев В.В. Правоведение. — М.: ИНФРА-М, 2018. — С. 64.</cite>
+                </div>
+
+                <h3>Признаки нормы права</h3>
+                <ul style="padding-left: 30px; margin: 20px 0;">
+                    <li><strong>Общеобязательный характер</strong> — распространяется на всех субъектов, кому адресована.</li>
+                    <li><strong>Формальная определённость</strong> — закреплена в официальных письменных актах.</li>
+                    <li><strong>Связь с государством</strong> — устанавливается или санкционируется им, обеспечивается принуждением.</li>
+                    <li><strong>Предоставительно-обязывающий характер</strong> — устанавливает корреспондирующие права и обязанности.</li>
+                    <li><strong>Микросистемность</strong> — состоит из гипотезы, диспозиции и санкции.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. Микросистема -->
+        <section class="section">
+            <div class="section-header">2. Микросистема нормы права</div>
+            <div class="section-content">
+                <p>Правовая норма представляет собой упорядоченную структуру из трёх элементов:</p>
+                <ul style="padding-left: 30px; margin: 20px 0;">
+                    <li><strong>Гипотеза</strong> — указывает на условия действия нормы права (время, место и т.д.).</li>
+                    <li><strong>Диспозиция</strong> — определяет модель поведения субъектов с помощью установления прав и обязанностей.</li>
+                    <li><strong>Санкция</strong> — предусматривает последствия для субъекта, реализующего диспозицию.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. Сравнение -->
+        <section class="section">
+            <div class="section-header">3. Отличие нормы права от иных социальных норм</div>
+            <div class="section-content">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Критерий</th>
+                            <th>Норма права</th>
+                            <th>Иные социальные нормы (мораль, обычай, религия)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Происхождение</strong></td>
+                            <td>Устанавливается или санкционируется государством</td>
+                            <td>Складываются стихийно, либо устанавливаются религиозными/общественными организациями</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Форма</strong></td>
+                            <td>Формально определена, закреплена в письменных источниках</td>
+                            <td>Часто не имеют строгой документальной фиксации</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Обеспечение</strong></td>
+                            <td>Государственное принуждение</td>
+                            <td>Общественное мнение, совесть, традиции</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Характер</strong></td>
+                            <td>Предоставительно-обязывающий</td>
+                            <td>Оценочный (добро/зло, хорошо/плохо)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Обращённость</strong></td>
+                            <td>Безличностная, общеобязательная</td>
+                            <td>Может быть адресована конкретной группе/индивиду</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. Классификация -->
+        <section class="section">
+            <div class="section-header">4. Классификация норм права</div>
+            <div class="section-content">
+                <div class="classifier-grid">
+                    <div class="classifier-group">
+                        <h4>По функции</h4>
+                        <ul style="padding-left: 20px;">
+                            <li><strong>Регулятивные</strong> — устанавливают права и обязанности.</li>
+                            <li><strong>Охранительные</strong> — определяют меры ответственности.</li>
+                        </ul>
+                    </div>
+                    <div class="classifier-group">
+                        <h4>По характеру предписания</h4>
+                        <ul style="padding-left: 20px;">
+                            <li><strong>Управомочивающие</strong> — предоставляют право («имеет право на...»).</li>
+                            <li><strong>Обязывающие</strong> — предписывают действие («обязан...»).</li>
+                            <li><strong>Запрещающие</strong> — устанавливают запрет («запрещается...»).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === ПРАКТИКА: ВСЕ 6 ЗАДАНИЙ === -->
+
+        <!-- Задание 1: Определение -->
+        <section class="section">
+            <div class="section-header">Практика 1: Соберите определение нормы права</div>
+            <div class="section-content">
+                <div class="instructions">
+                    <strong>Задание:</strong> Соберите <u>точное</u> определение нормы права по учебнику Малько.<br>
+                    Перетащите блоки в правильном порядке. Доступны <strong>лишние фрагменты</strong>.
+                </div>
+                <div class="blocks-container" id="definition-bank"></div>
+                <div class="drop-zone" id="definition-drop"></div>
+                <div id="definition-feedback" class="feedback"></div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn" onclick="checkDefinition()">
+                        <i class="fas fa-check"></i> Проверить
+                    </button>
+                    <button class="btn btn-clear" onclick="clearDropZone('definition-drop')">
+                        <i class="fas fa-trash-alt"></i> Очистить
+                    </button>
+                </div>
+                <div class="citation">Источник: Малько А.В., Субочев В.В. Правоведение. — С. 64.</div>
+            </div>
+        </section>
+
+        <!-- Задание 2: Признаки -->
+        <section class="section">
+            <div class="section-header">Практика 2: Соберите признаки нормы права</div>
+            <div class="section-content">
+                <div class="instructions">
+                    <strong>Задание:</strong> Выберите <u>все и только</u> 5 признаков нормы права по Малько.<br>
+                    Порядок не важен, но <u>каждый должен быть точным</u>.
+                </div>
+                <div class="blocks-container" id="features-bank"></div>
+                <div class="drop-zone" id="features-drop"></div>
+                <div id="features-feedback" class="feedback"></div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn" onclick="checkFeatures()">
+                        <i class="fas fa-check"></i> Проверить
+                    </button>
+                    <button class="btn btn-clear" onclick="clearDropZone('features-drop')">
+                        <i class="fas fa-trash-alt"></i> Очистить
+                    </button>
+                </div>
+                <div class="citation">Источник: Малько А.В., Субочев В.В. Правоведение. — С. 64–65.</div>
+            </div>
+        </section>
+
+        <!-- Задание 3: Структура (3 элемента) -->
+        <section class="section">
+            <div class="section-header">Практика 3: Выделите элементы структуры нормы права</div>
+            <div class="section-content">
+                <div class="instructions">
+                    <strong>Задание:</strong> Из списка выберите <u>только</u> три элемента структуры правовой нормы.<br>
+                    Точность формулировок обязательна.
+                </div>
+                <div class="blocks-container" id="structure-bank"></div>
+                <div class="drop-zone" id="structure-drop"></div>
+                <div id="structure-feedback" class="feedback"></div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn" onclick="checkStructure()">
+                        <i class="fas fa-check"></i> Проверить
+                    </button>
+                    <button class="btn btn-clear" onclick="clearDropZone('structure-drop')">
+                        <i class="fas fa-trash-alt"></i> Очистить
+                    </button>
+                </div>
+                <div class="citation">Источник: Малько А.В., Субочев В.В. Правоведение. — С. 65.</div>
+            </div>
+        </section>
+
+        <!-- Задание 4: Соотнесение -->
+        <section class="section">
+            <div class="section-header">Практика 4: Соотнесите элементы структуры нормы права с их определениями</div>
+            <div class="section-content">
+                <div class="instructions">
+                    <strong>Задание:</strong> Перетащите каждое определение к соответствующему термину.<br>
+                    Лишние определения оставьте в банке.
+                </div>
+                <div style="display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 25px;">
+                    <div style="flex: 1; min-width: 280px;">
+                        <h3 style="margin-bottom: 15px; color: var(--primary);">Термины</h3>
+                        <div id="terms-container"></div>
+                    </div>
+                    <div style="flex: 1; min-width: 280px;">
+                        <h3 style="margin-bottom: 15px; color: var(--primary);">Определения</h3>
+                        <div class="blocks-container" id="definitions-bank"></div>
+                    </div>
+                </div>
+                <div id="matching-feedback" class="feedback"></div>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="btn" onclick="checkMatching()">
+                        <i class="fas fa-check"></i> Проверить
+                    </button>
+                    <button class="btn btn-clear" onclick="resetMatching()">
+                        <i class="fas fa-undo"></i> Сбросить
+                    </button>
+                </div>
+                <div class="citation">Источник: Малько А.В., Субочев В.В. Правоведение. — С. 65.</div>
+            </div>
+        </section>
+
+        <!-- Задание 5: Сетка 10x10 -->
+        <section class="section">
+            <div class="section-header">Практика 5: Найдите правовые термины в сетке</div>
+            <div class="section-content">
+                <div class="instructions">
+                    <strong>Задание:</strong> В сетке спрятаны слова, но только <u>3 из них — правовые термины</u>.
+                </div>
+                <div style="text-align: center; margin: 20px 0;">
+                    <div id="word-grid" style="
+                        display: inline-grid;
+                        grid-template-columns: repeat(10, 40px);
+                        gap: 2px;
+                        background: #e2e8f0;
+                        padding: 10px;
+                        border-radius: 8px;
+                        font-family: monospace;
+                        font-size: 1.1em;
+                        font-weight: bold;
+                    "></div>
+                </div>
+                <div style="margin: 15px 0; padding: 12px; background: #f0f9ff; border-radius: 6px; border-left: 3px solid var(--secondary);">
+                    <strong>Подсказка:</strong> Все слова расположены <u>по горизонтали</u> (без диагоналей и переносов).
+                </div>
+                <div id="selection-info" style="margin-bottom: 15px; font-size: 1.1em;">
+                    Выделено слов: <span id="selected-count">0</span>
+                    <span id="selected-words" style="margin-left: 10px; font-weight: bold; color: var(--primary);"></span>
+                </div>
+                <div id="crossword-feedback" class="feedback"></div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn" onclick="checkGridSelection()">
+                        <i class="fas fa-check"></i> Проверить
+                    </button>
+                    <button class="btn btn-clear" onclick="clearGridSelection()">
+                        <i class="fas fa-undo"></i> Сбросить выделение
+                    </button>
+                </div>
+                <div class="citation">Источник: Малько А.В., Субочев В.В. Правоведение. — С. 66.</div>
+            </div>
+        </section>
+
+        <!-- Задание 6: Финальный тест -->
+        <section class="section">
+            <div class="section-header">Практика 6: Тест на усвоение материала</div>
+            <div class="section-content">
+                <div class="instructions">
+                    <strong>Задание:</strong> Ответьте на 10 простых вопросов для закрепления материала.<br>
+                    Выберите правильный вариант ответа.
+                </div>
+                <div class="quiz-container" id="quiz-container"></div>
+                <div id="quiz-feedback" class="feedback"></div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+                    <button class="btn" onclick="checkQuiz()">
+                        <i class="fas fa-check"></i> Проверить тест
+                    </button>
+                    <button class="btn btn-clear" onclick="resetQuiz()">
+                        <i class="fas fa-redo"></i> Начать заново
+                    </button>
+                </div>
+                <div id="quiz-result" class="quiz-result" style="display: none;"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const MALKO_DEFINITION = [
+            "Норма права — это",
+            "общеобязательное,",
+            "формально определённое",
+            "правило поведения,",
+            "установленное либо санкционированное",
+            "государством",
+            "и направленное на регулирование",
+            "общественных отношений."
+        ];
+        const DEFINITION_DISTRACTORS = [
+            "правило, утверждённое Президентом",
+            "нормативный акт, изданный Минюстом",
+            "социальная установка",
+            "моральный императив",
+            "установленное или одобренное",
+            "государственными органами власти",
+            "обеспечено мерами воздействия"
+        ];
+        const CORRECT_FEATURES = [
+            "Общеобязательный характер",
+            "Формальная определенность",
+            "Связь с государством",
+            "Предоставительно-обязывающий характер",
+            "Микросистемность"
+        ];
+        const FEATURES_DISTRACTORS = [
+            "Государственно-властный характер",
+            "Публичный характер",
+            "Иерархичность",
+            "Стабильность",
+            "Нормативность",
+            "Юридическая сила"
+        ];
+        const STRUCTURE_ELEMENTS = ["Гипотеза", "Диспозиция", "Санкция"];
+        const STRUCTURE_DISTRACTORS = [
+            "Преамбула", "Основание", "Субъект", "Объект",
+            "Цель", "Мотив", "Последствие", "Квалификация"
+        ];
+        const STRUCTURE_TERMS = [
+            { term: "Гипотеза", def: "Указывает на условия действия нормы права (время, место и т.д.)" },
+            { term: "Диспозиция", def: "Определяет модель поведения субъектов с помощью установления прав и обязанностей" },
+            { term: "Санкция", def: "Предусматривает последствия для субъекта, реализующего диспозицию" }
+        ];
+        const MATCHING_DISTRACTORS = [
+            "Определяет круг лиц, на которых распространяется норма",
+            "Выражает общую цель правового регулирования",
+            "Фиксирует моральную оценку деяния"
+        ];
+        const TARGET_WORDS = ["норма", "право", "санкция"];
+        const DISTRACTOR_WORDS = ["мораль", "добро", "воля"];
+        const WORD_PLACEMENTS = [
+            { word: "норма", row: 1, col: 0, dir: "h" },
+            { word: "право", row: 3, col: 5, dir: "h" },
+            { word: "санкция", row: 6, col: 0, dir: "h" },
+            { word: "мораль", row: 0, col: 0, dir: "h" },
+            { word: "добро", row: 8, col: 3, dir: "h" },
+            { word: "воля", row: 5, col: 7, dir: "h" }
+        ];
+        
+        const QUIZ_QUESTIONS = [
+        {
+            question: "1. Сколько основных признаков имеет норма права?",
+            options: ["3", "5", "7", "9"],
+            correct: 1,
+            explanation: "Норма права имеет 5 признаков: общеобязательность, формальная определённость, связь с государством, предоставительно-обязывающий характер, микросистемность."
+        },
+        {
+            question: "2. Нормы права относятся к социальным нормам?",
+            options: ["Да", "Нет"],
+            correct: 0,
+            explanation: "Да. Право — одна из форм социальных норм, наряду с моралью, обычаем и т.д."
+        },
+        {
+            question: "3. Кто устанавливает нормы права?",
+            options: ["Общество", "Государство", "Международные организации", "Народ"],
+            correct: 1,
+            explanation: "Обязательно указывается связь с государством: норма устанавливается или санкционируется им."
+        },
+        {
+            question: "4. Что относится к функциям права?",
+            options: [
+                "Регулятивная и охранительная",
+                "Политическая и экономическая", 
+                "Воспитательная и организационная",
+                "Социальная и культурная"
+            ],
+            correct: 0,
+            explanation: "Основные функции права — регулятивная (установление правил поведения) и охранительная (защита прав, применение санкций)."
+        },
+        {
+            question: "5. Норма права регулирует поведение индивидов и организаций?",
+            options: ["Да", "Нет"],
+            correct: 0,
+            explanation: "Да. Цель нормы — регулирование общественных отношений, т.е. поведения субъектов права."
+        },
+        {
+            question: "6. Какой элемент права является первичным?",
+            options: ["Отрасль права", "Правовой институт", "Норма права", "Закон"],
+            correct: 2,
+            explanation: "Норма права — первичная ячейка системы права."
+        },
+        {
+            question: "7. Нормы права имеют письменную форму?",
+            options: ["Да", "Нет"],
+            correct: 0,
+            explanation: "Да. Это признак формальной определённости — нормы закрепляются в официальных источниках."
+        },
+        {
+            question: "8. Какой элемент нормы права указывает на условия её применения?",
+            options: ["Гипотеза", "Диспозиция", "Санкция", "Преамбула"],
+            correct: 0,
+            explanation: "Гипотеза указывает на условия действия нормы: место, время, круг субъектов и т.д."
+        },
+        {
+            question: "9. Норма права обеспечивается силой государства?",
+            options: ["Да", "Нет"],
+            correct: 0,
+            explanation: "Да. Государственное принуждение — одно из отличий права от иных социальных норм."
+        },
+        {
+            question: "10. Нормы права обязательны для всех?",
+            options: ["Да", "Нет"],
+            correct: 0,
+            explanation: "Да. Общеобязательный характер — ключевой признак нормы права."
+        }
+    ];
+
+        let draggedBlock = null;
+        let grid = Array(10).fill().map(() => Array(10).fill(''));
+        let selectedWords = [];
+        let quizAnswers = Array(QUIZ_QUESTIONS.length).fill(null);
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            initAllPractice();
+            setupDragAndDrop();
+        });
+
+        function initAllPractice() {
+            // Задание 1
+            const defBank = document.getElementById('definition-bank');
+            let allDef = [...MALKO_DEFINITION, ...DEFINITION_DISTRACTORS].sort(() => Math.random() - 0.5);
+            defBank.innerHTML = allDef.map((text, i) => 
+                `<div class="block" draggable="true" data-text="${text}">${text}</div>`
+            ).join('');
+
+            // Задание 2
+            const featBank = document.getElementById('features-bank');
+            let allFeat = [...CORRECT_FEATURES, ...FEATURES_DISTRACTORS].sort(() => Math.random() - 0.5);
+            featBank.innerHTML = allFeat.map(text => 
+                `<div class="block" draggable="true" data-text="${text}">${text}</div>`
+            ).join('');
+
+            // Задание 3
+            const structBank = document.getElementById('structure-bank');
+            let allStruct = [...STRUCTURE_ELEMENTS, ...STRUCTURE_DISTRACTORS].sort(() => Math.random() - 0.5);
+            structBank.innerHTML = allStruct.map(text => 
+                `<div class="block" draggable="true" data-text="${text}">${text}</div>`
+            ).join('');
+
+            // Задание 4 — термины
+            const terms = document.getElementById('terms-container');
+            terms.innerHTML = STRUCTURE_TERMS.map(item => 
+                `<div class="drop-zone term-slot" data-term="${item.term}">
+                    <strong>${item.term}</strong><br>
+                    <span class="drop-placeholder" style="color:#94a3b8; font-size:0.9em;">→ перетащите определение</span>
+                </div>`
+            ).join('');
+            const defBank4 = document.getElementById('definitions-bank');
+            let allDefs4 = [
+                ...STRUCTURE_TERMS.map(t => t.def),
+                ...MATCHING_DISTRACTORS
+            ].sort(() => Math.random() - 0.5);
+            defBank4.innerHTML = allDefs4.map(text => 
+                `<div class="block" draggable="true" data-text="${text}">${text}</div>`
+            ).join('');
+
+            // Задание 5
+            initGrid();
+
+            // Задание 6
+            initQuiz();
+        }
+
+        function shuffle(array) {
+            return [...array].sort(() => Math.random() - 0.5);
+        }
+
+        // DRAG & DROP
+        function setupDragAndDrop() {
+            document.addEventListener('dragstart', (e) => {
+                if (e.target.classList.contains('block')) {
+                    draggedBlock = e.target;
+                    e.target.classList.add('dragging');
+                    setTimeout(() => e.target.style.opacity = '0.5', 0);
+                }
+            });
+            document.addEventListener('dragend', (e) => {
+                if (draggedBlock) {
+                    draggedBlock.classList.remove('dragging');
+                    draggedBlock.style.opacity = '1';
+                    draggedBlock = null;
+                }
+            });
+            document.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                if (e.target.classList.contains('drop-zone')) {
+                    e.target.style.backgroundColor = '#e0f0ff';
+                }
+            });
+            document.addEventListener('dragleave', (e) => {
+                if (e.target.classList.contains('drop-zone')) {
+                    e.target.style.backgroundColor = '#f8fafc';
+                }
+            });
+            document.addEventListener('drop', (e) => {
+                e.preventDefault();
+                if (draggedBlock && e.target.classList.contains('drop-zone')) {
+                    if (e.target.classList.contains('term-slot')) {
+                        const existing = e.target.querySelector('.block');
+                        if (existing) {
+                            document.getElementById('definitions-bank').appendChild(existing);
+                        }
+                    }
+                    e.target.appendChild(draggedBlock);
+                    draggedBlock = null;
+                    e.target.style.backgroundColor = '#f8fafc';
+                    const placeholder = e.target.querySelector('.drop-placeholder');
+                    if (placeholder) placeholder.style.display = 'none';
+                }
+            });
+        }
+
+        function clearDropZone(zoneId) {
+            const zone = document.getElementById(zoneId);
+            const bank = zone.nextElementSibling?.previousElementSibling?.classList.contains('blocks-container')
+                ? zone.nextElementSibling.previousElementSibling
+                : document.getElementById(zoneId.replace('-drop', '-bank'));
+            Array.from(zone.querySelectorAll('.block')).forEach(block => {
+                bank.appendChild(block);
+            });
+        }
+
+        function checkDefinition() {
+            const drop = Array.from(document.getElementById('definition-drop').querySelectorAll('.block')).map(b => b.textContent.trim());
+            const fb = document.getElementById('definition-feedback');
+            if (drop.length !== MALKO_DEFINITION.length) {
+                fb.className = 'feedback error';
+                fb.textContent = drop.length < MALKO_DEFINITION.length
+                    ? `❌ Недостаточно фрагментов (${drop.length} вместо ${MALKO_DEFINITION.length}).`
+                    : `❌ Слишком много фрагментов (${drop.length} вместо ${MALKO_DEFINITION.length}).`;
+                return;
+            }
+            if (MALKO_DEFINITION.every((part, i) => drop[i] === part.trim())) {
+                fb.className = 'feedback success';
+                fb.textContent = '✅ Точное совпадение с формулировкой Малько.';
+            } else {
+                fb.className = 'feedback error';
+                fb.textContent = '❌ Формулировка не совпадает с определением по Малько (с. 64).';
+            }
+        }
+
+        function checkFeatures() {
+            const drop = Array.from(document.getElementById('features-drop').querySelectorAll('.block')).map(b => b.textContent.trim());
+            const fb = document.getElementById('features-feedback');
+            const required = new Set(CORRECT_FEATURES);
+            const user = new Set(drop);
+            const missing = [...required].filter(x => !user.has(x));
+            const extra = [...user].filter(x => !required.has(x));
+            if (drop.length !== CORRECT_FEATURES.length || missing.length || extra.length) {
+                fb.className = 'feedback error';
+                let msg = '❌ Неверный набор:';
+                if (missing.length) msg += `\nОтсутствуют: ${missing.join(', ')}`;
+                if (extra.length) msg += `\nЛишние: ${extra.join(', ')}`;
+                fb.textContent = msg;
+                return;
+            }
+            fb.className = 'feedback success';
+            fb.textContent = '✅ Все 5 признаков выбраны верно.';
+        }
+
+        function checkStructure() {
+            const drop = Array.from(document.getElementById('structure-drop').querySelectorAll('.block')).map(b => b.textContent.trim());
+            const fb = document.getElementById('structure-feedback');
+            const required = new Set(STRUCTURE_ELEMENTS);
+            const user = new Set(drop);
+            const missing = [...required].filter(x => !user.has(x));
+            const extra = [...user].filter(x => !required.has(x));
+            if (drop.length !== STRUCTURE_ELEMENTS.length || missing.length || extra.length) {
+                fb.className = 'feedback error';
+                let msg = '❌ Неверный набор:';
+                if (missing.length) msg += `\nОтсутствуют: ${missing.join(', ')}`;
+                if (extra.length) msg += `\nЛишние: ${extra.join(', ')}`;
+                fb.textContent = msg;
+                return;
+            }
+            fb.className = 'feedback success';
+            fb.textContent = '✅ Три элемента структуры определены верно.';
+        }
+
+        function checkMatching() {
+            const slots = document.querySelectorAll('#terms-container .drop-zone');
+            const fb = document.getElementById('matching-feedback');
+            let errors = [];
+            slots.forEach(slot => {
+                const term = slot.dataset.term;
+                const block = slot.querySelector('.block');
+                const expected = STRUCTURE_TERMS.find(t => t.term === term)?.def;
+                if (!block) {
+                    errors.push(`${term}: не выбрано`);
+                } else {
+                    const user = block.textContent.trim();
+                    if (user !== expected) {
+                        errors.push(`${term}: «${user}» → должно быть «${expected}»`);
+                        block.classList.add('incorrect');
+                    } else {
+                        block.classList.add('correct');
+                        block.classList.remove('incorrect');
+                    }
+                }
+            });
+            if (errors.length === 0) {
+                fb.className = 'feedback success';
+                fb.textContent = '✅ Все соответствия установлены верно.';
+            } else {
+                fb.className = 'feedback error';
+                fb.innerHTML = '❌ Ошибки:<br>' + errors.map(e => `• ${e}`).join('<br>');
+            }
+        }
+
+        function resetMatching() {
+            initAllPractice();
+            document.querySelectorAll('.feedback').forEach(el => el.style.display = 'none');
+        }
+
+        // === СЕТКА ===
+        function initGrid() {
+            for (let r = 0; r < 10; r++) {
+                for (let c = 0; c < 10; c++) {
+                    grid[r][c] = '.';
+                }
+            }
+            WORD_PLACEMENTS.forEach(({word, row, col, dir}) => {
+                for (let i = 0; i < word.length; i++) {
+                    grid[row][col + i] = word[i].toUpperCase();
+                }
+            });
+            const RU = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ";
+            for (let r = 0; r < 10; r++) {
+                for (let c = 0; c < 10; c++) {
+                    if (grid[r][c] === '.') {
+                        grid[r][c] = RU[Math.floor(Math.random() * RU.length)];
+                    }
+                }
+            }
+            const gridEl = document.getElementById('word-grid');
+            gridEl.innerHTML = '';
+            for (let r = 0; r < 10; r++) {
+                for (let c = 0; c < 10; c++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'grid-cell';
+                    cell.textContent = grid[r][c];
+                    cell.dataset.row = r;
+                    cell.dataset.col = c;
+                    cell.addEventListener('click', () => handleCellClick(r, c));
+                    gridEl.appendChild(cell);
+                }
+            }
+            selectedWords = [];
+            updateSelectionInfo();
+        }
+
+        function findWordAt(r, c) {
+            for (const item of WORD_PLACEMENTS) {
+                if (item.dir === "h" && r === item.row && c >= item.col && c < item.col + item.word.length) {
+                    const cells = Array.from({length: item.word.length}, (_, i) => ({r: item.row, c: item.col + i}));
+                    return { word: item.word, cells };
+                }
+            }
+            return null;
+        }
+
+        function handleCellClick(r, c) {
+            const wordInfo = findWordAt(r, c);
+            if (!wordInfo) return;
+            const { word, cells } = wordInfo;
+            const lowerWord = word.toLowerCase();
+            const isSelected = selectedWords.includes(lowerWord);
+            cells.forEach(({r, c}) => {
+                const el = document.querySelector(`.grid-cell[data-row="${r}"][data-col="${c}"]`);
+                if (el) {
+                    el.classList.toggle('selected', !isSelected);
+                    el.style.backgroundColor = !isSelected ? '#bee3f8' : 'white';
+                }
+            });
+            if (isSelected) {
+                selectedWords = selectedWords.filter(w => w !== lowerWord);
+            } else {
+                selectedWords.push(lowerWord);
+            }
+            updateSelectionInfo();
+        }
+
+        function updateSelectionInfo() {
+            document.getElementById('selected-count').textContent = selectedWords.length;
+            document.getElementById('selected-words').textContent = 
+                selectedWords.length ? `(${selectedWords.join(', ')})` : '';
+        }
+
+        function clearGridSelection() {
+            document.querySelectorAll('.grid-cell.selected').forEach(el => {
+                el.classList.remove('selected');
+                el.style.backgroundColor = 'white';
+            });
+            selectedWords = [];
+            updateSelectionInfo();
+        }
+
+        function checkGridSelection() {
+            const fb = document.getElementById('crossword-feedback');
+            const required = new Set(TARGET_WORDS);
+            const user = new Set(selectedWords);
+            const missing = [...required].filter(w => !user.has(w));
+            const extra = [...user].filter(w => !required.has(w));
+            if (missing.length === 0 && extra.length === 0) {
+                fb.className = 'feedback success';
+                fb.textContent = '✅ Все правовые термины найдены, дистракторы не выделены — отлично!';
+            } else {
+                let msg = '❌ Ошибки:';
+                if (extra.length) msg += `• Лишние выделены: ${extra.join(', ')}`;
+                if (missing.length) msg += `• Не найдены: ${missing.join(', ')}`;
+                fb.className = 'feedback error';
+                fb.textContent = msg;
+            }
+        }
+
+        // === ТЕСТ ===
+        function initQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            QUIZ_QUESTIONS.forEach((q, i) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-question';
+                div.innerHTML = `
+                    <h3>${q.question}</h3>
+                    <div class="quiz-options" id="quiz-options-${i}">
+                        ${q.options.map((opt, j) => 
+                            `<div class="quiz-option" onclick="selectQuizAnswer(${i}, ${j})">${opt}</div>`
+                        ).join('')}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function selectQuizAnswer(qIndex, optIndex) {
+            document.querySelectorAll(`#quiz-options-${qIndex} .quiz-option`).forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll(`#quiz-options-${qIndex} .quiz-option`)[optIndex].classList.add('selected');
+            quizAnswers[qIndex] = optIndex;
+        }
+
+        function checkQuiz() {
+    // === 1. Проверка: все ли вопросы отвечены? ===
+    const unanswered = QUIZ_QUESTIONS.map((_, i) => i).filter(i => quizAnswers[i] === null);
+    if (unanswered.length > 0) {
+        const fb = document.getElementById('quiz-feedback');
+        fb.className = 'feedback error';
+        fb.innerHTML = `❌ Вопросы ${unanswered.map(i => i + 1).join(', ')} не отвечены. Пожалуйста, выберите вариант в каждом вопросе.`;
+        fb.style.display = 'block';
+        
+        // Подсвечиваем незаполненные
+        unanswered.forEach(i => {
+            const qEl = document.querySelector(`.quiz-question:nth-child(${i + 1})`);
+            qEl.style.border = '2px solid #ef4444';
+            setTimeout(() => qEl.style.border = '', 2000);
+        });
+        return;
+    }
+
+    // === 2. Проверка ответов + подсказки ===
+    let correct = 0;
+    QUIZ_QUESTIONS.forEach((q, i) => {
+        const opts = document.querySelectorAll(`#quiz-options-${i} .quiz-option`);
+        const explanationEl = document.querySelector(`#explanation-${i}`);
+        if (explanationEl) explanationEl.remove();
+
+        opts.forEach((opt, j) => {
+            opt.classList.remove('correct', 'incorrect');
+        });
+
+        if (quizAnswers[i] === q.correct) {
+            opts[quizAnswers[i]].classList.add('correct');
+            correct++;
+        } else {
+            opts[quizAnswers[i]].classList.add('incorrect');
+            opts[q.correct].classList.add('correct');
+
+            // Подсказка
+            const container = document.querySelector(`#quiz-options-${i}`).parentElement;
+            const expDiv = document.createElement('div');
+            expDiv.id = `explanation-${i}`;
+            expDiv.style = `
+                margin-top: 10px;
+                padding: 12px;
+                background: #fff8e1;
+                border-left: 3px solid #ffc107;
+                font-size: 0.95em;
+                color: #5d4037;
+                border-radius: 0 4px 4px 0;
+            `;
+            expDiv.innerHTML = `💡 <strong>Подсказка:</strong> ${q.explanation}`;
+            container.appendChild(expDiv);
+        }
+    });
+
+    // === 3. Вывод результата ===
+    const res = document.getElementById('quiz-result');
+    res.style.display = 'block';
+    const perc = Math.round((correct / QUIZ_QUESTIONS.length) * 100);
+    if (correct === QUIZ_QUESTIONS.length) {
+        res.className = 'quiz-result success';
+        res.innerHTML = `🎉 Отлично! ${correct}/10 правильных ответов (${perc}%)`;
+    } else {
+        res.className = 'quiz-result error';
+        res.innerHTML = `❌ ${correct}/10 правильных ответов (${perc}%). Подсказки добавлены к неверным вопросам.`;
+    }
+}
+
+    function resetQuiz() {
+    // Полностью пересоздаем тест
+    initQuiz();
+    quizAnswers.fill(null);
+    
+    // Скрываем все сообщения
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-feedback').style.display = 'none';
+    document.getElementById('quiz-feedback').className = 'feedback';
+    
+    // Убираем рамки
+    document.querySelectorAll('.quiz-question').forEach(el => {
+        el.style.border = '';
+    });
+}
+    </script>
+</body>
+</html>
